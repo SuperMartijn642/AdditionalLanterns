@@ -1,3 +1,5 @@
+## Update to Minecraft 26.4
+
 ## Update to Minecraft 26.3
 
 ### Additional Lanterns 1.1.2a
