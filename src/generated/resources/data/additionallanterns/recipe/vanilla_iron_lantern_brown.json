@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "#additionallanterns:vanilla_iron_lanterns",
+    "#c:dyes/brown"
+  ],
+  "result": {
+    "id": "additionallanterns:brown_vanilla_iron_lantern"
+  }
+}
