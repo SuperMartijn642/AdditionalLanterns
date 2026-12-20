@@ -1,4 +1,4 @@
-// 26.4	2026-12-08T18:33:50.318193	Core Lib Generators
+// 26.4	2026-12-20T10:00:18.2147084	Core Lib Generators
 33285ac3889554a80f4647e7e631fadfd2830d94 assets/additionallanterns/blockstates/amethyst_chain.json
 c34633719aa4c58b68203378e9b3c184185ad99c assets/additionallanterns/blockstates/amethyst_lantern.json
 d0214b6d507a49d57ce94b12e352c62d2a9a6c5b assets/additionallanterns/blockstates/andesite_chain.json
@@ -8366,5 +8366,5 @@ c9a748e11dfe73b569e7a3b2b7f375ee52a28bcf data/additionallanterns/tags/item/waxed
 b8860527a9684d55b3f0100f9cdacc558f416868 data/additionallanterns/tags/item/waxed_oxidized_copper_lanterns.json
 fe645f2c702ce8f1ac57ed23d79641f232cfed4a data/additionallanterns/tags/item/waxed_weathered_copper_lanterns.json
 8966e9937969607201a43b9a5afe94ac01b90ab6 data/additionallanterns/tags/item/weathered_copper_lanterns.json
-c9889e69f09d8b83317eae090e912a52e8fbcd7a data/dynamiclights/tags/item/light_level/15.json
+83060ea2665f578afe37068dd2009afe06b928d7 data/dynamiclights/tags/item/light_level/15.json
 f33b671e15c8ee57f9230b6878c8a32cc7feee30 data/minecraft/tags/block/mineable/pickaxe.json
