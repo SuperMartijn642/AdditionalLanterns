@@ -4,6 +4,7 @@ import com.supermartijn642.additionallanterns.LanternColor;
 import com.supermartijn642.additionallanterns.LanternMaterial;
 import com.supermartijn642.core.generator.ResourceCache;
 import com.supermartijn642.core.generator.TagGenerator;
+import net.minecraft.block.Block;
 import net.minecraft.item.Item;
 import net.minecraft.item.Items;
 
@@ -18,6 +19,16 @@ public class LanternTagGenerator extends TagGenerator {
 
     @Override
     public void generate(){
+        // Convention tags
+        TagBuilder<Block> commonChainBlocks = this.blockTag("c", "chains");
+        TagBuilder<Item> commonChainItems = this.itemTag("c", "chains");
+        for(LanternMaterial material : LanternMaterial.values()){
+            if(material.hasChains){
+                commonChainBlocks.add(material.getChainBlock());
+                commonChainItems.add(material.getChainBlock().asItem());
+            }
+        }
+
         // Tags for recipes
         for(LanternMaterial material : LanternMaterial.values())
             if(material.canBeColored)
