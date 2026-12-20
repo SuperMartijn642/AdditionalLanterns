@@ -6,8 +6,12 @@ import com.supermartijn642.core.registry.GeneratorRegistrationHandler;
 import com.supermartijn642.core.registry.RegistrationHandler;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.registry.OxidizableBlocksRegistry;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 
+import java.util.List;
 import java.util.Map;
 import java.util.Random;
 
@@ -68,6 +72,18 @@ public class AdditionalLanterns implements ModInitializer {
                 }
             }
         });
+        // Map ids from before Minecraft 1.21.9 to their new ids
+        handler.registerBlockCallback(helper -> registerAliases(BuiltInRegistries.BLOCK, true));
+        handler.registerItemCallback(helper -> registerAliases(BuiltInRegistries.ITEM, false));
+    }
+
+    private static void registerAliases(Registry<?> registry, boolean isBlockRegistry){
+        if(isBlockRegistry)
+            registry.addAlias(Identifier.fromNamespaceAndPath("additionallanterns", "normal_lantern"), Identifier.fromNamespaceAndPath("additionallanterns", "vanilla_iron_lantern"));
+        for(LanternColor color : LanternColor.values())
+            registry.addAlias(Identifier.fromNamespaceAndPath("additionallanterns", color.getSuffix() + "_normal_lantern"), Identifier.fromNamespaceAndPath("additionallanterns", color.getSuffix() + "_vanilla_iron_lantern"));
+        for(LanternMaterial material : List.of(LanternMaterial.COPPER, LanternMaterial.EXPOSED_COPPER, LanternMaterial.WEATHERED_COPPER, LanternMaterial.OXIDIZED_COPPER, LanternMaterial.WAXED_COPPER, LanternMaterial.WAXED_EXPOSED_COPPER, LanternMaterial.WAXED_WEATHERED_COPPER, LanternMaterial.WAXED_OXIDIZED_COPPER))
+            registry.addAlias(Identifier.fromNamespaceAndPath("additionallanterns", material.getSuffix() + "_chain"), Identifier.withDefaultNamespace(material.getSuffix() + "_chain"));
     }
 
     private static void registerGenerators(){
