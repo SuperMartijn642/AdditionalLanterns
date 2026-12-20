@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "#additionallanterns:vanilla_iron_lanterns"
+  ],
+  "result": {
+    "id": "minecraft:lantern"
+  }
+}
