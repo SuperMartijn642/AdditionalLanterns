@@ -18,8 +18,8 @@ public class LanternLootTableGenerator extends LootTableGenerator {
     @Override
     public void generate(){
         for(LanternMaterial material : LanternMaterial.values()){
-            if(material == LanternMaterial.NORMAL)
-                this.lootTable(material.getLanternBlock()).pool(pool -> pool.itemEntry(Items.LANTERN));
+            if(material.getVanillaLanternBlock() != null)
+                this.lootTable(material.getLanternBlock()).pool(pool -> pool.itemEntry(material.getVanillaLanternBlock().asItem()));
             else
                 this.dropSelf(material.getLanternBlock());
 

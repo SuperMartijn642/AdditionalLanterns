@@ -1,7 +1,6 @@
 package com.supermartijn642.additionallanterns;
 
 import net.minecraft.block.BlockState;
-import net.minecraft.block.Blocks;
 import net.minecraft.state.properties.BlockStateProperties;
 import net.minecraft.util.ActionResultType;
 import net.minecraft.util.Direction;
@@ -32,14 +31,15 @@ public class VanillaLanternEvents {
         // Replace the vanilla lantern with Additional Lantern's lantern when right-clicked
         BlockPos clickedPos = e.getPos();
         BlockState oldState = level.getBlockState(clickedPos);
-        if(oldState.getBlock() == Blocks.LANTERN){
+        LanternMaterial material = LanternMaterial.fromVanillaLantern(oldState.getBlock());
+        if(material != null){
             // Let vanilla handle sneaking with an item
             if(e.getPlayer().isSecondaryUseActive() && !e.getItemStack().isEmpty())
                 return;
             e.setCanceled(true);
             e.setCancellationResult(level.isClientSide ? ActionResultType.SUCCESS : ActionResultType.CONSUME);
             if(!level.isClientSide){
-                BlockState newState = LanternMaterial.NORMAL.getLanternBlock().defaultBlockState()
+                BlockState newState = material.getLanternBlock().defaultBlockState()
                     .setValue(LanternBlock.ON, false)
                     .setValue(LanternBlock.REDSTONE, level.hasNeighborSignal(clickedPos))
                     .setValue(LanternBlock.HANGING, oldState.getValue(BlockStateProperties.HANGING))
@@ -54,14 +54,15 @@ public class VanillaLanternEvents {
         // Replace Additional Lantern's lantern with the vanilla lantern when it's on and not powered
         if(!level.isClientSide()){
             BlockState oldState = e.getPlacedBlock();
-            if(oldState.getBlock() == LanternMaterial.NORMAL.getLanternBlock() && oldState.getValue(LanternBlock.ON) && !oldState.getValue(LanternBlock.REDSTONE)){
-                BlockState newState = Blocks.LANTERN.defaultBlockState()
+            if(oldState.getBlock() instanceof LanternBlock && ((LanternBlock)oldState.getBlock()).material.getVanillaLanternBlock() != null && ((LanternBlock)oldState.getBlock()).color == null && oldState.getValue(LanternBlock.ON) && !oldState.getValue(LanternBlock.REDSTONE)){
+                BlockState newState = ((LanternBlock)oldState.getBlock()).material.getVanillaLanternBlock().defaultBlockState()
                     .setValue(BlockStateProperties.HANGING, oldState.getValue(LanternBlock.HANGING))
                     .setValue(BlockStateProperties.WATERLOGGED, oldState.getValue(LanternBlock.WATERLOGGED));
                 level.setBlock(e.getPos(), newState, 1 | 2);
             }
-            if(oldState.getBlock() == Blocks.LANTERN && level instanceof World && ((World)level).hasNeighborSignal(e.getPos())){
-                BlockState newState = LanternMaterial.NORMAL.getLanternBlock().defaultBlockState()
+            LanternMaterial material = LanternMaterial.fromVanillaLantern(oldState.getBlock());
+            if(material != null && level instanceof World && ((World)level).hasNeighborSignal(e.getPos())){
+                BlockState newState = material.getLanternBlock().defaultBlockState()
                     .setValue(BlockStateProperties.HANGING, oldState.getValue(LanternBlock.HANGING))
                     .setValue(BlockStateProperties.WATERLOGGED, oldState.getValue(LanternBlock.WATERLOGGED))
                     .setValue(LanternBlock.REDSTONE, true);
@@ -77,8 +78,9 @@ public class VanillaLanternEvents {
             BlockPos pos = originatingPos.relative(direction);
             BlockState oldState = level.getBlockState(pos);
             // Replace the vanilla lantern with Additional Lantern's lantern when it's powered
-            if(oldState.getBlock() == Blocks.LANTERN && level instanceof World && ((World)level).hasNeighborSignal(pos)){
-                BlockState newState = LanternMaterial.NORMAL.getLanternBlock().defaultBlockState()
+            LanternMaterial material = LanternMaterial.fromVanillaLantern(oldState.getBlock());
+            if(material != null && level instanceof World && ((World)level).hasNeighborSignal(pos)){
+                BlockState newState = material.getLanternBlock().defaultBlockState()
                     .setValue(LanternBlock.REDSTONE, true)
                     .setValue(LanternBlock.HANGING, oldState.getValue(BlockStateProperties.HANGING))
                     .setValue(LanternBlock.WATERLOGGED, oldState.getValue(BlockStateProperties.WATERLOGGED));

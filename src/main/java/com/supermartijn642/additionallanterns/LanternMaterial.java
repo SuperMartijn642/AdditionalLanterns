@@ -48,6 +48,7 @@ public enum LanternMaterial {
     SMOOTH_STONE(true, true, "Smooth Stone", () -> Items.SMOOTH_STONE, null, 4, () -> Items.SMOOTH_STONE, () -> Items.SMOOTH_STONE, 8),
     STONE(true, true, "Stone", () -> Items.STONE, null, 4, () -> Items.STONE, () -> Items.STONE, 8),
     STONE_BRICKS(true, true, "Stone Bricks", () -> Items.STONE_BRICKS, null, 4, () -> Items.STONE_BRICKS, () -> Items.STONE_BRICKS, 8),
+    VANILLA_SOUL(false, false, "Soul", null, null, 0, null, null, 0),
     WARPED(true, true, "Warped", () -> Items.WARPED_PLANKS, null, 4, () -> Items.WARPED_PLANKS, () -> Items.WARPED_PLANKS, 8);
 
     public final boolean canBeColored;
@@ -80,6 +81,18 @@ public enum LanternMaterial {
         return this.lanternBlock;
     }
 
+    public Block getVanillaLanternBlock(){
+        return this == NORMAL ? Blocks.LANTERN : this == VANILLA_SOUL ? Blocks.SOUL_LANTERN : null;
+    }
+
+    public int getLightLevel(){
+        return this == VANILLA_SOUL ? 10 : 15;
+    }
+
+    public static LanternMaterial fromVanillaLantern(Block block){
+        return block == Blocks.LANTERN ? NORMAL : block == Blocks.SOUL_LANTERN ? VANILLA_SOUL : null;
+    }
+
     public Block getLanternBlock(LanternColor color){
         if(color == null)
             return this.getLanternBlock();
@@ -105,7 +118,7 @@ public enum LanternMaterial {
     }
 
     public AbstractBlock.Properties getLanternBlockProperties(){
-        return AbstractBlock.Properties.copy(Blocks.LANTERN).lightLevel(state -> LanternBlock.emitsLight(state) ? 15 : 0);
+        return AbstractBlock.Properties.copy(Blocks.LANTERN).lightLevel(state -> LanternBlock.emitsLight(state) ? this.getLightLevel() : 0);
     }
 
     public AbstractBlock.Properties getChainBlockProperties(){
@@ -138,7 +151,7 @@ public enum LanternMaterial {
         if(this.lanternBlock == null)
             throw new IllegalStateException("Blocks must be registered before registering items!");
 
-        if(this != NORMAL){
+        if(this.getVanillaLanternBlock() == null){
             this.lanternItem = new BaseBlockItem(this.lanternBlock, ItemProperties.create().group(AdditionalLanterns.GROUP));
             helper.register(this.getLanternIdentifier(null), this.lanternItem);
         }
