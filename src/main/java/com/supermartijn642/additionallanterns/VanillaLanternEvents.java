@@ -7,7 +7,7 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.phys.BlockHitResult;
@@ -28,12 +28,13 @@ public class VanillaLanternEvents {
         // Replace the vanilla lantern with Additional Lantern's lantern when right-clicked
         BlockPos clickedPos = hitResult.getBlockPos();
         BlockState oldState = level.getBlockState(clickedPos);
-        if(oldState.getBlock() == Blocks.LANTERN){
+        LanternMaterial material = LanternMaterial.fromVanillaLantern(oldState.getBlock());
+        if(material != null){
             // Let vanilla handle sneaking with an item
             if(player.isSecondaryUseActive() && !player.getItemInHand(hand).isEmpty())
                 return InteractionResult.PASS;
             if(!level.isClientSide){
-                BlockState newState = LanternMaterial.NORMAL.getLanternBlock().defaultBlockState()
+                BlockState newState = material.getLanternBlock().defaultBlockState()
                     .setValue(LanternBlock.ON, false)
                     .setValue(LanternBlock.REDSTONE, level.hasNeighborSignal(clickedPos))
                     .setValue(LanternBlock.HANGING, oldState.getValue(BlockStateProperties.HANGING))
@@ -45,12 +46,12 @@ public class VanillaLanternEvents {
         return InteractionResult.PASS;
     }
 
-    public static BlockState getLanternPlacement(BlockPlaceContext context){
+    public static BlockState getLanternPlacement(Block block, BlockPlaceContext context){
         Level level = context.getLevel();
         // Place Additional Lantern's lantern instead of vanilla lantern when the block position is powered
         if(!level.isClientSide()){
             if(context.getLevel().hasNeighborSignal(context.getClickedPos())){
-                return LanternMaterial.NORMAL.getLanternBlock().defaultBlockState()
+                return LanternMaterial.fromVanillaLantern(block).getLanternBlock().defaultBlockState()
                     .setValue(LanternBlock.REDSTONE, true);
             }
         }
@@ -60,8 +61,9 @@ public class VanillaLanternEvents {
     public static void handleLanternRedstone(Level level, BlockPos pos){
         BlockState oldState = level.getBlockState(pos);
         // Replace the vanilla lantern with Additional Lantern's lantern when it's powered
-        if(oldState.getBlock() == Blocks.LANTERN && level.hasNeighborSignal(pos)){
-            BlockState newState = LanternMaterial.NORMAL.getLanternBlock().defaultBlockState()
+        LanternMaterial material = LanternMaterial.fromVanillaLantern(oldState.getBlock());
+        if(material != null && level.hasNeighborSignal(pos)){
+            BlockState newState = material.getLanternBlock().defaultBlockState()
                 .setValue(LanternBlock.REDSTONE, true)
                 .setValue(LanternBlock.HANGING, oldState.getValue(BlockStateProperties.HANGING))
                 .setValue(LanternBlock.WATERLOGGED, oldState.getValue(BlockStateProperties.WATERLOGGED));
