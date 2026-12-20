@@ -491,6 +491,20 @@
       }
     },
     {
+      "name": "additionallanterns:vanilla_soul_lantern",
+      "properties": {
+        "on": "true",
+        "redstone": "false"
+      }
+    },
+    {
+      "name": "additionallanterns:vanilla_soul_lantern",
+      "properties": {
+        "on": "false",
+        "redstone": "true"
+      }
+    },
+    {
       "name": "additionallanterns:warped_lantern",
       "properties": {
         "on": "true",
