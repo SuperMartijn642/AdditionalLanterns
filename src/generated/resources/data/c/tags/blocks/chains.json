@@ -1,0 +1,33 @@
+{
+  "replace": false,
+  "values": [
+    "additionallanterns:granite_chain",
+    "additionallanterns:dark_prismarine_chain",
+    "additionallanterns:crimson_chain",
+    "additionallanterns:diamond_chain",
+    "additionallanterns:normal_sandstone_chain",
+    "additionallanterns:warped_chain",
+    "additionallanterns:basalt_chain",
+    "additionallanterns:bricks_chain",
+    "additionallanterns:red_nether_bricks_chain",
+    "additionallanterns:blackstone_chain",
+    "additionallanterns:gold_chain",
+    "additionallanterns:andesite_chain",
+    "additionallanterns:cobblestone_chain",
+    "additionallanterns:mossy_cobblestone_chain",
+    "additionallanterns:prismarine_chain",
+    "additionallanterns:stone_bricks_chain",
+    "additionallanterns:netherite_chain",
+    "additionallanterns:emerald_chain",
+    "additionallanterns:normal_nether_bricks_chain",
+    "additionallanterns:bone_chain",
+    "additionallanterns:stone_chain",
+    "additionallanterns:purpur_chain",
+    "additionallanterns:obsidian_chain",
+    "additionallanterns:quartz_chain",
+    "additionallanterns:red_sandstone_chain",
+    "additionallanterns:end_stone_chain",
+    "additionallanterns:smooth_stone_chain",
+    "additionallanterns:diorite_chain"
+  ]
+}
