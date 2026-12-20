@@ -8,6 +8,8 @@ import com.supermartijn642.core.CommonUtils;
 import com.supermartijn642.core.item.CreativeItemGroup;
 import com.supermartijn642.core.registry.GeneratorRegistrationHandler;
 import com.supermartijn642.core.registry.RegistrationHandler;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.HoneycombItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
@@ -15,9 +17,14 @@ import net.minecraft.world.level.block.WeatheringCopper;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
+import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraftforge.registries.IForgeRegistry;
+import net.minecraftforge.registries.MissingMappingsEvent;
 import org.slf4j.Logger;
 
 import java.lang.reflect.Field;
+import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Random;
 import java.util.function.Supplier;
@@ -68,6 +75,29 @@ public class AdditionalLanterns {
         for(LanternMaterial material : LanternMaterial.MATERIALS){
             handler.registerBlockCallback(material::registerBlocks);
             handler.registerItemCallback(material::registerItems);
+        }
+        // Map ids from before Minecraft 1.21.9 to their new ids
+        MissingMappingsEvent.BUS.addListener(AdditionalLanterns::handleMissingMappings);
+    }
+
+    private static void handleMissingMappings(MissingMappingsEvent e){
+        remapMissingMappings(e.getMappings(Registries.BLOCK, "additionallanterns"), ForgeRegistries.BLOCKS, true);
+        remapMissingMappings(e.getMappings(Registries.ITEM, "additionallanterns"), ForgeRegistries.ITEMS, false);
+    }
+
+    private static <T> void remapMissingMappings(List<MissingMappingsEvent.Mapping<T>> mappings, IForgeRegistry<T> registry, boolean isBlockRegistry){
+        Map<ResourceLocation,ResourceLocation> aliases = new HashMap<>();
+        if(isBlockRegistry)
+            aliases.put(ResourceLocation.fromNamespaceAndPath("additionallanterns", "normal_lantern"), ResourceLocation.fromNamespaceAndPath("additionallanterns", "vanilla_iron_lantern"));
+        for(LanternColor color : LanternColor.values())
+            aliases.put(ResourceLocation.fromNamespaceAndPath("additionallanterns", color.getSuffix() + "_normal_lantern"), ResourceLocation.fromNamespaceAndPath("additionallanterns", color.getSuffix() + "_vanilla_iron_lantern"));
+        for(LanternMaterial material : List.of(LanternMaterial.COPPER, LanternMaterial.EXPOSED_COPPER, LanternMaterial.WEATHERED_COPPER, LanternMaterial.OXIDIZED_COPPER, LanternMaterial.WAXED_COPPER, LanternMaterial.WAXED_EXPOSED_COPPER, LanternMaterial.WAXED_WEATHERED_COPPER, LanternMaterial.WAXED_OXIDIZED_COPPER))
+            aliases.put(ResourceLocation.fromNamespaceAndPath("additionallanterns", material.getSuffix() + "_chain"), ResourceLocation.withDefaultNamespace(material.getSuffix() + "_chain"));
+
+        for(MissingMappingsEvent.Mapping<T> mapping : mappings){
+            ResourceLocation newId = aliases.get(mapping.getKey());
+            if(newId != null && registry.containsKey(newId))
+                mapping.remap(registry.getValue(newId));
         }
     }
 
