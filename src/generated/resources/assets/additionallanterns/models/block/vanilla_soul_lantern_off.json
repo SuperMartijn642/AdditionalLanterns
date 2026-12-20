@@ -1,0 +1,7 @@
+{
+  "parent": "additionallanterns:block/lantern",
+  "textures": {
+    "material": "minecraft:block/soul_lantern",
+    "color": "additionallanterns:block/lantern_off"
+  }
+}
