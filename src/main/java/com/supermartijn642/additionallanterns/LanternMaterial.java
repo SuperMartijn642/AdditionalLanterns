@@ -60,6 +60,7 @@ public enum LanternMaterial {
     SMOOTH_STONE(true, true, "Smooth Stone", () -> Items.SMOOTH_STONE, null, 4, () -> Items.SMOOTH_STONE, () -> Items.SMOOTH_STONE, 8),
     STONE(true, true, "Stone", () -> Items.STONE, null, 4, () -> Items.STONE, () -> Items.STONE, 8),
     STONE_BRICKS(true, true, "Stone Bricks", () -> Items.STONE_BRICKS, null, 4, () -> Items.STONE_BRICKS, () -> Items.STONE_BRICKS, 8),
+    VANILLA_SOUL(false, false, "Soul", null, null, 0, null, null, 0),
     WARPED(true, true, "Warped", () -> Items.WARPED_PLANKS, null, 4, () -> Items.WARPED_PLANKS, () -> Items.WARPED_PLANKS, 8),
     WAXED_COPPER(true, true, "Waxed Copper", null, null, 0, null, null, 0),
     WAXED_EXPOSED_COPPER(true, true, "Waxed Exposed Copper", null, null, 0, null, null, 0),
@@ -110,6 +111,18 @@ public enum LanternMaterial {
         return this.coloredLanternBlocks.get(color);
     }
 
+    public Block getVanillaLanternBlock(){
+        return this == NORMAL ? Blocks.LANTERN : this == VANILLA_SOUL ? Blocks.SOUL_LANTERN : null;
+    }
+
+    public int getLightLevel(){
+        return this == VANILLA_SOUL ? 10 : 15;
+    }
+
+    public static LanternMaterial fromVanillaLantern(Block block){
+        return block == Blocks.LANTERN ? NORMAL : block == Blocks.SOUL_LANTERN ? VANILLA_SOUL : null;
+    }
+
     public ChainBlock getChainBlock(){
         return this.chainBlock;
     }
@@ -129,7 +142,7 @@ public enum LanternMaterial {
     }
 
     public BlockBehaviour.Properties getLanternBlockProperties(LanternColor color){
-        BlockBehaviour.Properties properties = BlockBehaviour.Properties.ofFullCopy(Blocks.LANTERN).lightLevel(state -> LanternBlock.emitsLight(state) ? 15 : 0);
+        BlockBehaviour.Properties properties = BlockBehaviour.Properties.ofFullCopy(Blocks.LANTERN).lightLevel(state -> LanternBlock.emitsLight(state) ? this.getLightLevel() : 0);
         properties.setId(ResourceKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath("additionallanterns", this.getLanternIdentifier(color))));
         return WEATHERING_BLOCKS.get(this) == null ? properties : properties.randomTicks();
     }
@@ -165,7 +178,7 @@ public enum LanternMaterial {
         if(this.lanternBlock == null)
             throw new IllegalStateException("Blocks must be registered before registering items!");
 
-        if(this != NORMAL){
+        if(this.getVanillaLanternBlock() == null){
             this.lanternItem = new BaseBlockItem(this.lanternBlock, ItemProperties.create().group(AdditionalLanterns.GROUP));
             helper.register(this.getLanternIdentifier(null), this.lanternItem);
         }
