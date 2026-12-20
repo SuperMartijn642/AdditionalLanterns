@@ -33,7 +33,7 @@ public class BlockItemMixin {
         at = @At("TAIL")
     )
     private void init(CallbackInfo ci){
-        this.isLantern = this.block == Blocks.LANTERN;
+        this.isLantern = this.block == Blocks.LANTERN || this.block == Blocks.SOUL_LANTERN;
     }
 
     @Inject(
@@ -43,7 +43,7 @@ public class BlockItemMixin {
     )
     private void getPlacementState(BlockPlaceContext context, CallbackInfoReturnable<BlockState> ci){
         if(this.isLantern){
-            BlockState state = VanillaLanternEvents.getLanternPlacement(context);
+            BlockState state = VanillaLanternEvents.getLanternPlacement(this.block, context);
             if(state != null)
                 ci.setReturnValue(state);
         }
