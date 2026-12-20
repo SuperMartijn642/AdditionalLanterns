@@ -533,6 +533,20 @@
       }
     },
     {
+      "name": "additionallanterns:vanilla_soul_lantern",
+      "properties": {
+        "on": "true",
+        "redstone": "false"
+      }
+    },
+    {
+      "name": "additionallanterns:vanilla_soul_lantern",
+      "properties": {
+        "on": "false",
+        "redstone": "true"
+      }
+    },
+    {
       "name": "additionallanterns:vanilla_weathered_copper_lantern",
       "properties": {
         "on": "true",
