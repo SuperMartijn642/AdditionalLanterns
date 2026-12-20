@@ -10,7 +10,6 @@ import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -48,8 +47,8 @@ public class LanternBlock extends net.minecraft.world.level.block.LanternBlock {
             newState = newState.setValue(ON, state.getValue(ON));
             newState = newState.setValue(REDSTONE, state.getValue(REDSTONE));
             level.setBlock(pos, newState, 1 | 2);
-        }else if(this.material == LanternMaterial.NORMAL && this.color == null && !state.getValue(ON) && !state.getValue(REDSTONE))
-            level.setBlock(pos, Blocks.LANTERN.defaultBlockState().setValue(BlockStateProperties.HANGING, state.getValue(HANGING)).setValue(BlockStateProperties.WATERLOGGED, state.getValue(WATERLOGGED)), 1 | 2);
+        }else if(this.material.getVanillaLanternBlock() != null && this.color == null && !state.getValue(ON) && !state.getValue(REDSTONE))
+            level.setBlock(pos, this.material.getVanillaLanternBlock().defaultBlockState().setValue(BlockStateProperties.HANGING, state.getValue(HANGING)).setValue(BlockStateProperties.WATERLOGGED, state.getValue(WATERLOGGED)), 1 | 2);
         else
             level.setBlock(pos, state.setValue(ON, !state.getValue(ON)), 1 | 2);
         return ItemInteractionResult.sidedSuccess(level.isClientSide);
@@ -67,16 +66,16 @@ public class LanternBlock extends net.minecraft.world.level.block.LanternBlock {
         if(state == null)
             return null;
         boolean redstone = context.getLevel().hasNeighborSignal(context.getClickedPos());
-        if(!redstone && this.material == LanternMaterial.NORMAL && this.color == null)
-            return Blocks.LANTERN.defaultBlockState().setValue(BlockStateProperties.HANGING, state.getValue(HANGING)).setValue(BlockStateProperties.WATERLOGGED, state.getValue(WATERLOGGED));
+        if(!redstone && this.material.getVanillaLanternBlock() != null && this.color == null)
+            return this.material.getVanillaLanternBlock().defaultBlockState().setValue(BlockStateProperties.HANGING, state.getValue(HANGING)).setValue(BlockStateProperties.WATERLOGGED, state.getValue(WATERLOGGED));
         return state.setValue(REDSTONE, redstone);
     }
 
     public void neighborChanged(BlockState state, Level world, BlockPos pos, Block block, BlockPos neighborPos, boolean p_220069_6_){
         if(!world.isClientSide){
             boolean redstone = world.hasNeighborSignal(pos);
-            if(this.material == LanternMaterial.NORMAL && this.color == null && state.getValue(ON) && !redstone)
-                world.setBlock(pos, Blocks.LANTERN.defaultBlockState().setValue(BlockStateProperties.HANGING, state.getValue(HANGING)).setValue(BlockStateProperties.WATERLOGGED, state.getValue(WATERLOGGED)), 1 | 2 | 4);
+            if(this.material.getVanillaLanternBlock() != null && this.color == null && state.getValue(ON) && !redstone)
+                world.setBlock(pos, this.material.getVanillaLanternBlock().defaultBlockState().setValue(BlockStateProperties.HANGING, state.getValue(HANGING)).setValue(BlockStateProperties.WATERLOGGED, state.getValue(WATERLOGGED)), 1 | 2 | 4);
             else if(state.getValue(REDSTONE) != redstone)
                 world.setBlock(pos, state.setValue(REDSTONE, redstone), 1 | 2 | 4);
         }
@@ -88,8 +87,8 @@ public class LanternBlock extends net.minecraft.world.level.block.LanternBlock {
 
     @Override
     public ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state){
-        if(this.material == LanternMaterial.NORMAL && this.color == null)
-            return new ItemStack(Blocks.LANTERN);
+        if(this.material.getVanillaLanternBlock() != null && this.color == null)
+            return new ItemStack(this.material.getVanillaLanternBlock());
         return super.getCloneItemStack(level, pos, state);
     }
 }
