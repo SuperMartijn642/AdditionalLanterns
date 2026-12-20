@@ -8,16 +8,21 @@ import com.supermartijn642.core.CommonUtils;
 import com.supermartijn642.core.item.CreativeItemGroup;
 import com.supermartijn642.core.registry.GeneratorRegistrationHandler;
 import com.supermartijn642.core.registry.RegistrationHandler;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.HoneycombItem;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.WeatheringCopper;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
+import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraftforge.registries.MissingMappingsEvent;
 import org.slf4j.Logger;
 
 import java.lang.reflect.Field;
+import java.util.List;
 import java.util.Map;
 import java.util.Random;
 import java.util.function.Supplier;
@@ -69,6 +74,35 @@ public class AdditionalLanterns {
             handler.registerBlockCallback(material::registerBlocks);
             handler.registerItemCallback(material::registerItems);
         }
+        // Map ids from before Minecraft 1.21.9 to their new ids
+        MissingMappingsEvent.BUS.addListener(AdditionalLanterns::remapMissingMappings);
+    }
+
+    private static void remapMissingMappings(MissingMappingsEvent e){
+        for(MissingMappingsEvent.Mapping<Block> mapping : e.getMappings(ForgeRegistries.Keys.BLOCKS, "additionallanterns")){
+            Identifier newId = getAlias(mapping.getKey().getPath(), true);
+            if(newId != null)
+                mapping.remap(ForgeRegistries.BLOCKS.getValue(newId));
+        }
+        for(MissingMappingsEvent.Mapping<Item> mapping : e.getMappings(ForgeRegistries.Keys.ITEMS, "additionallanterns")){
+            Identifier newId = getAlias(mapping.getKey().getPath(), false);
+            if(newId != null)
+                mapping.remap(ForgeRegistries.ITEMS.getValue(newId));
+        }
+    }
+
+    private static Identifier getAlias(String path, boolean isBlockRegistry){
+        if(isBlockRegistry && path.equals("normal_lantern"))
+            return Identifier.fromNamespaceAndPath("additionallanterns", "vanilla_iron_lantern");
+        for(LanternColor color : LanternColor.values()){
+            if(path.equals(color.getSuffix() + "_normal_lantern"))
+                return Identifier.fromNamespaceAndPath("additionallanterns", color.getSuffix() + "_vanilla_iron_lantern");
+        }
+        for(LanternMaterial material : List.of(LanternMaterial.COPPER, LanternMaterial.EXPOSED_COPPER, LanternMaterial.WEATHERED_COPPER, LanternMaterial.OXIDIZED_COPPER, LanternMaterial.WAXED_COPPER, LanternMaterial.WAXED_EXPOSED_COPPER, LanternMaterial.WAXED_WEATHERED_COPPER, LanternMaterial.WAXED_OXIDIZED_COPPER)){
+            if(path.equals(material.getSuffix() + "_chain"))
+                return Identifier.withDefaultNamespace(material.getSuffix() + "_chain");
+        }
+        return null;
     }
 
     public static void init(FMLCommonSetupEvent e){
