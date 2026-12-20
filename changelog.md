@@ -1,3 +1,6 @@
+### Additional Lanterns 1.2.0
+- Fixed the Italian names of the red lanterns
+
 ### Additional Lanterns 1.1.2
 - Added Russian translations (thanks to Willem07!)
 - Added Japanese translations (thanks to Abbage230!)
