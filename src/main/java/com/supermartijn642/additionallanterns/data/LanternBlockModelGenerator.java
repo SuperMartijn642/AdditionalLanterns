@@ -35,19 +35,19 @@ public class LanternBlockModelGenerator extends ModelGenerator {
         this.model(getModelLocation(material, color, false, false))
             .parent(getModelLocation(false))
             .texture("material", getMaterialTexture(material))
-            .texture("color", getColorTexture(color, false));
+            .texture("color", getColorTexture(material, color, false));
         this.model(getModelLocation(material, color, false, true))
             .parent(getModelLocation(false))
             .texture("material", getMaterialTexture(material))
-            .texture("color", getColorTexture(color, true));
+            .texture("color", getColorTexture(material, color, true));
         this.model(getModelLocation(material, color, true, false))
             .parent(getModelLocation(true))
             .texture("material", getMaterialTexture(material))
-            .texture("color", getColorTexture(color, false));
+            .texture("color", getColorTexture(material, color, false));
         this.model(getModelLocation(material, color, true, true))
             .parent(getModelLocation(true))
             .texture("material", getMaterialTexture(material))
-            .texture("color", getColorTexture(color, true));
+            .texture("color", getColorTexture(material, color, true));
     }
 
     public void addChainModel(LanternMaterial material){
@@ -81,13 +81,15 @@ public class LanternBlockModelGenerator extends ModelGenerator {
     }
 
     public static ResourceLocation getMaterialTexture(LanternMaterial material){
+        if(material == LanternMaterial.VANILLA_SOUL)
+            return ResourceLocation.fromNamespaceAndPath("minecraft", "block/soul_lantern");
         return ResourceLocation.fromNamespaceAndPath("additionallanterns", "block/materials/" + material.getSuffix() + "_lantern");
     }
 
-    public static ResourceLocation getColorTexture(LanternColor color, boolean on){
+    public static ResourceLocation getColorTexture(LanternMaterial material, LanternColor color, boolean on){
         return color == null ?
             on ?
-                ResourceLocation.fromNamespaceAndPath("minecraft", "block/lantern") :
+                ResourceLocation.fromNamespaceAndPath("minecraft", material == LanternMaterial.VANILLA_SOUL ? "block/soul_lantern" : "block/lantern") :
                 ResourceLocation.fromNamespaceAndPath("additionallanterns", "block/lantern_off") :
             on ?
                 ResourceLocation.fromNamespaceAndPath("additionallanterns", "block/colors/" + color.getSuffix() + "_lantern") :
