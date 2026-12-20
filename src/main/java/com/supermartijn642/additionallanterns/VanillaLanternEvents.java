@@ -29,6 +29,9 @@ public class VanillaLanternEvents {
     }
 
     private static void handleInteractWithLantern(PlayerInteractEvent.RightClickBlock e){
+        if(e.getEntity().isSpectator())
+            return;
+
         Level level = e.getLevel();
         // Replace the vanilla lantern with Additional Lantern's lantern when right-clicked
         BlockPos clickedPos = e.getPos();
