@@ -42,10 +42,8 @@ public class LanternRecipeGenerator extends RecipeGenerator {
 
     @Override
     public void generate(){
-        for(LanternMaterial material : LanternMaterial.MATERIALS){
-            if(!material.isVanilla)
-                this.addMaterialRecipes(material);
-        }
+        for(LanternMaterial material : LanternMaterial.MATERIALS)
+            this.addMaterialRecipes(material);
     }
 
     private void addMaterialRecipes(LanternMaterial material){

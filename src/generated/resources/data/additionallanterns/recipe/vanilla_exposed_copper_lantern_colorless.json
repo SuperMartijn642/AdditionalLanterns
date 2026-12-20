@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "#additionallanterns:vanilla_exposed_copper_lanterns"
+  ],
+  "result": {
+    "id": "minecraft:exposed_copper_lantern"
+  }
+}
