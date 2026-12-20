@@ -35,11 +35,11 @@ public class LanternTagGenerator extends TagGenerator {
 
         // Compatibility tags for Dynamic Lights mod
         for(LanternMaterial material : LanternMaterial.MATERIALS){
-            if(!material.isVanilla)
-                this.itemTag("dynamiclights", "light_level/15").add(material.getLanternBlock().asItem());
+            if(!material.isVanilla || material.lightLevel != 15)
+                this.itemTag("dynamiclights", "light_level/" + material.lightLevel).add(material.getLanternBlock().asItem());
             if(material.canBeColored){
                 for(LanternColor color : LanternColor.values())
-                    this.itemTag("dynamiclights", "light_level/15").add(material.getLanternBlock(color).asItem());
+                    this.itemTag("dynamiclights", "light_level/" + material.lightLevel).add(material.getLanternBlock(color).asItem());
             }
         }
     }
