@@ -6,6 +6,7 @@ import com.supermartijn642.core.generator.ResourceCache;
 import com.supermartijn642.core.generator.TagGenerator;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Block;
 
 /**
  * Created 8/5/2021 by SuperMartijn642
@@ -27,6 +28,16 @@ public class LanternTagGenerator extends TagGenerator {
             }
             if(material.hasChains)
                 this.blockMineableWithPickaxe().add(material.getChainBlock());
+        }
+
+        // Convention tags
+        TagBuilder<Block> commonChainBlocks = this.blockTag("c", "chains");
+        TagBuilder<Item> commonChainItems = this.itemTag("c", "chains");
+        for(LanternMaterial material : LanternMaterial.values()){
+            if(material.hasChains){
+                commonChainBlocks.add(material.getChainBlock());
+                commonChainItems.add(material.getChainBlock().asItem());
+            }
         }
 
         // Tags for recipes
