@@ -35,6 +35,10 @@ public class VanillaLanternEvents {
         BlockPos clickedPos = e.getPos();
         BlockState oldState = level.getBlockState(clickedPos);
         if(oldState.getBlock() == Blocks.LANTERN){
+            ItemStack stack = e.getItemStack();
+            // Let vanilla handle sneaking with an item
+            if(e.getPlayer().isSneaking() && !stack.isEmpty())
+                return;
             e.setCanceled(true);
             e.setCancellationResult(ActionResultType.SUCCESS);
             if(!level.isClientSide){
