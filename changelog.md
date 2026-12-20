@@ -1,3 +1,18 @@
+### Additional Lanterns 1.2.0
+- Added support for Subtle Effects' lantern sparks
+- Added support for the vanilla soul lantern
+- Chains are now in the c:chains tag for compatibility with Connectible Chains
+- Lanterns and chains are now in the minecraft:lanterns and minecraft:chains tags
+- Fixed colored iron lanterns and turned-off lanterns disappearing from worlds made before Minecraft 1.21.9
+- Fixed copper chains disappearing from worlds made before Minecraft 1.21.9
+- Fixed uncolored lanterns not giving light with dynamic lights mods
+- Fixed missing dyeing recipes for the vanilla iron and copper lanterns
+- Fixed vanilla lanterns turning off when sneaking and right-clicking them with an item
+- Fixed vanilla copper lanterns not being waxed or scraped
+- Fixed spectators being able to turn off and dye vanilla lanterns
+- Fixed missing translations for the colored iron and copper lanterns
+- Fixed the Italian names of the red lanterns
+
 ### Additional Lanterns 1.1.2a
 - Added icon and banner images for new NeoForge 26.2.0.50-beta mod list
 
