@@ -4,7 +4,6 @@ import com.supermartijn642.additionallanterns.LanternColor;
 import com.supermartijn642.additionallanterns.LanternMaterial;
 import com.supermartijn642.core.generator.LootTableGenerator;
 import com.supermartijn642.core.generator.ResourceCache;
-import net.minecraft.world.item.Items;
 
 /**
  * Created 7/6/2021 by SuperMartijn642
@@ -18,8 +17,8 @@ public class LanternLootTableGenerator extends LootTableGenerator {
     @Override
     public void generate(){
         for(LanternMaterial material : LanternMaterial.values()){
-            if(material == LanternMaterial.NORMAL)
-                this.lootTable(material.getLanternBlock()).pool(pool -> pool.itemEntry(Items.LANTERN));
+            if(material.getVanillaLanternBlock() != null)
+                this.lootTable(material.getLanternBlock()).pool(pool -> pool.itemEntry(material.getVanillaLanternBlock().asItem()));
             else
                 this.dropSelf(material.getLanternBlock());
 
