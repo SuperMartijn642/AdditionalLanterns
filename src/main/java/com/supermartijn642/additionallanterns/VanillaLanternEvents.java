@@ -26,6 +26,9 @@ public class VanillaLanternEvents {
         BlockPos clickedPos = hitResult.getBlockPos();
         BlockState oldState = level.getBlockState(clickedPos);
         if(oldState.getBlock() == Blocks.LANTERN){
+            // Let vanilla handle sneaking with an item
+            if(player.isSecondaryUseActive() && !player.getItemInHand(hand).isEmpty())
+                return InteractionResult.PASS;
             if(!level.isClientSide){
                 BlockState newState = LanternMaterial.NORMAL.getLanternBlock().defaultBlockState()
                     .setValue(LanternBlock.ON, false)
