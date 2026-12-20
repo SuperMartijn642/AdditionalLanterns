@@ -126,5 +126,6 @@ public class AdditionalLanterns {
         handler.addGenerator(LanternLootTableGenerator::new);
         handler.addGenerator(LanternTagGenerator::new);
         handler.addGenerator(LanternRecipeGenerator::new);
+        handler.addGenerator(LanternSparkProviderGenerator::new);
     }
 }
