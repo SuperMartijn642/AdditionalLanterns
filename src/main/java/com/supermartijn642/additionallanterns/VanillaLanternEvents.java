@@ -2,8 +2,10 @@ package com.supermartijn642.additionallanterns;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.tags.ItemTags;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.item.DyeItem;
+import net.minecraft.world.item.HoneycombItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
@@ -34,8 +36,11 @@ public class VanillaLanternEvents {
         if(oldState.getBlock() instanceof net.minecraft.world.level.block.LanternBlock){
             LanternMaterial material = LanternMaterial.VANILLA_LANTERN_MAPPINGS.get(oldState.getBlock());
             if(material != null){
+                ItemStack stack = e.getItemStack();
+                // Let vanilla handle sneaking with an item and waxing or scraping copper lanterns
+                if((e.getEntity().isSecondaryUseActive() && !stack.isEmpty()) || stack.getItem() instanceof HoneycombItem || stack.is(ItemTags.AXES))
+                    return;
                 if(!level.isClientSide()){
-                    ItemStack stack = e.getItemStack();
                     LanternColor color = material.canBeColored && stack.getItem() instanceof DyeItem ? LanternColor.fromDyeColor(((DyeItem)stack.getItem()).getDyeColor()) : null;
                     BlockState newState = material.getLanternBlock(color).defaultBlockState()
                         .setValue(LanternBlock.WATERLOGGED, oldState.getValue(LanternBlock.WATERLOGGED))
