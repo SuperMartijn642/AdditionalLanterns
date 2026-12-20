@@ -11,7 +11,6 @@ import com.supermartijn642.core.registry.RegistrationHandler;
 import net.minecraft.world.item.HoneycombItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
@@ -30,12 +29,14 @@ public class AdditionalLanterns {
     public static final CreativeItemGroup GROUP = CreativeItemGroup.create("additionallanterns", AdditionalLanterns::randomLantern)
         .filler(items -> {
             for(LanternMaterial material : LanternMaterial.values()){
-                if(material == LanternMaterial.NORMAL)
-                    items.accept(Items.LANTERN.getDefaultInstance());
+                if(material.getVanillaLanternBlock() != null)
+                    items.accept(material.getVanillaLanternBlock().asItem().getDefaultInstance());
                 else
                     items.accept(material.getLanternBlock().asItem().getDefaultInstance());
-                for(LanternColor color : LanternColor.values())
-                    items.accept(material.getLanternBlock(color).asItem().getDefaultInstance());
+                if(material.canBeColored){
+                    for(LanternColor color : LanternColor.values())
+                        items.accept(material.getLanternBlock(color).asItem().getDefaultInstance());
+                }
                 if(material.hasChains)
                     items.accept(material.getChainBlock().asItem().getDefaultInstance());
             }
@@ -47,8 +48,8 @@ public class AdditionalLanterns {
     private static ItemStack randomLantern(){
         LanternMaterial material = LanternMaterial.values()[RANDOM.nextInt(LanternMaterial.values().length)];
         int colorIndex = RANDOM.nextInt(LanternColor.values().length + 1);
-        LanternColor color = colorIndex < LanternColor.values().length ? LanternColor.values()[colorIndex] : null;
-        Item item = material == LanternMaterial.NORMAL && color == null ? Items.LANTERN : material.getLanternBlock(color).asItem();
+        LanternColor color = colorIndex < LanternColor.values().length && material.canBeColored ? LanternColor.values()[colorIndex] : null;
+        Item item = material.getVanillaLanternBlock() != null && color == null ? material.getVanillaLanternBlock().asItem() : material.getLanternBlock(color).asItem();
         return item.getDefaultInstance();
     }
 

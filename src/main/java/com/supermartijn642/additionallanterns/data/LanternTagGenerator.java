@@ -36,7 +36,7 @@ public class LanternTagGenerator extends TagGenerator {
 
         // Compatibility tags for Dynamic Lights mod
         for(LanternMaterial material : LanternMaterial.values()){
-            if(material != LanternMaterial.NORMAL)
+            if(material.getVanillaLanternBlock() == null)
                 this.itemTag("dynamiclights", "light_level/15").add(material.getLanternBlock().asItem());
             if(material.canBeColored){
                 for(LanternColor color : LanternColor.values())
