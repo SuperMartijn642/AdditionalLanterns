@@ -5,11 +5,15 @@ import com.supermartijn642.core.CommonUtils;
 import com.supermartijn642.core.item.CreativeItemGroup;
 import com.supermartijn642.core.registry.GeneratorRegistrationHandler;
 import com.supermartijn642.core.registry.RegistrationHandler;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
 
+import java.util.List;
 import java.util.Random;
 import java.util.function.Consumer;
 
@@ -58,6 +62,18 @@ public class AdditionalLanterns {
             handler.registerBlockCallback(material::registerBlocks);
             handler.registerItemCallback(material::registerItems);
         }
+        // Map ids from before Minecraft 1.21.9 to their new ids
+        handler.registerBlockCallback(helper -> registerAliases(BuiltInRegistries.BLOCK, true));
+        handler.registerItemCallback(helper -> registerAliases(BuiltInRegistries.ITEM, false));
+    }
+
+    private static void registerAliases(Registry<?> registry, boolean isBlockRegistry){
+        if(isBlockRegistry)
+            registry.addAlias(ResourceLocation.fromNamespaceAndPath("additionallanterns", "normal_lantern"), ResourceLocation.fromNamespaceAndPath("additionallanterns", "vanilla_iron_lantern"));
+        for(LanternColor color : LanternColor.values())
+            registry.addAlias(ResourceLocation.fromNamespaceAndPath("additionallanterns", color.getSuffix() + "_normal_lantern"), ResourceLocation.fromNamespaceAndPath("additionallanterns", color.getSuffix() + "_vanilla_iron_lantern"));
+        for(LanternMaterial material : List.of(LanternMaterial.COPPER, LanternMaterial.EXPOSED_COPPER, LanternMaterial.WEATHERED_COPPER, LanternMaterial.OXIDIZED_COPPER, LanternMaterial.WAXED_COPPER, LanternMaterial.WAXED_EXPOSED_COPPER, LanternMaterial.WAXED_WEATHERED_COPPER, LanternMaterial.WAXED_OXIDIZED_COPPER))
+            registry.addAlias(ResourceLocation.fromNamespaceAndPath("additionallanterns", material.getSuffix() + "_chain"), ResourceLocation.withDefaultNamespace(material.getSuffix() + "_chain"));
     }
 
     private static void registerGenerators(IEventBus eventBus){
