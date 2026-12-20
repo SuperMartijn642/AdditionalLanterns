@@ -40,8 +40,8 @@ public class LanternItemModelGenerator extends ModelGenerator {
     }
 
     public static ResourceLocation getModelLocation(LanternMaterial material, LanternColor color){
-        if(material == LanternMaterial.NORMAL && color == null)
-            return ResourceLocation.withDefaultNamespace("item/lantern");
+        if(material.getVanillaLanternBlock() != null && color == null)
+            return ResourceLocation.withDefaultNamespace(material == LanternMaterial.VANILLA_SOUL ? "item/soul_lantern" : "item/lantern");
         return ResourceLocation.fromNamespaceAndPath("additionallanterns", color == null ?
             "item/" + material.getSuffix() + "_lantern" :
             "item/" + color.getSuffix() + "_" + material.getSuffix() + "_lantern");
