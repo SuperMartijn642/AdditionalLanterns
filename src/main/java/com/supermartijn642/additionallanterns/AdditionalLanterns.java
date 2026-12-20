@@ -96,5 +96,6 @@ public class AdditionalLanterns implements ModInitializer {
         handler.addGenerator(LanternLootTableGenerator::new);
         handler.addGenerator(LanternTagGenerator::new);
         handler.addGenerator(LanternRecipeGenerator::new);
+        handler.addGenerator(LanternSparkProviderGenerator::new);
     }
 }
