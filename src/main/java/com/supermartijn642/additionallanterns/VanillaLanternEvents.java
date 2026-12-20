@@ -25,6 +25,9 @@ public class VanillaLanternEvents {
     }
 
     private static InteractionResult handleInteractWithLantern(Player player, Level level, InteractionHand hand, BlockHitResult hitResult){
+        if(player.isSpectator())
+            return InteractionResult.PASS;
+
         // Replace the vanilla lantern with Additional Lantern's lantern when right-clicked
         BlockPos clickedPos = hitResult.getBlockPos();
         BlockState oldState = level.getBlockState(clickedPos);
