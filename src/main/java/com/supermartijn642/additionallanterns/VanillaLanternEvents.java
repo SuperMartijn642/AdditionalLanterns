@@ -2,10 +2,12 @@ package com.supermartijn642.additionallanterns;
 
 import net.fabricmc.fabric.api.event.player.UseBlockCallback;
 import net.minecraft.core.BlockPos;
+import net.minecraft.tags.ItemTags;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.DyeItem;
+import net.minecraft.world.item.HoneycombItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.Level;
@@ -29,8 +31,11 @@ public class VanillaLanternEvents {
         if(oldState.getBlock() instanceof net.minecraft.world.level.block.LanternBlock){
             LanternMaterial material = LanternMaterial.VANILLA_LANTERN_MAPPINGS.get(oldState.getBlock());
             if(material != null){
+                ItemStack stack = player.getItemInHand(hand);
+                // Let vanilla handle sneaking with an item and waxing or scraping copper lanterns
+                if((player.isSecondaryUseActive() && !stack.isEmpty()) || stack.getItem() instanceof HoneycombItem || stack.is(ItemTags.AXES))
+                    return InteractionResult.PASS;
                 if(!level.isClientSide()){
-                    ItemStack stack = player.getItemInHand(hand);
                     LanternColor color = material.canBeColored && stack.getItem() instanceof DyeItem ? LanternColor.fromDyeColor(((DyeItem)stack.getItem()).getDyeColor()) : null;
                     BlockState newState = material.getLanternBlock(color).defaultBlockState()
                         .setValue(LanternBlock.WATERLOGGED, oldState.getValue(LanternBlock.WATERLOGGED))
