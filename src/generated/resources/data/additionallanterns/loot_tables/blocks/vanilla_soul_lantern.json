@@ -1,0 +1,13 @@
+{
+  "pools": [
+    {
+      "rolls": 1.0,
+      "entries": [
+        {
+          "name": "minecraft:soul_lantern",
+          "type": "minecraft:item"
+        }
+      ]
+    }
+  ]
+}
