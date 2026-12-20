@@ -1,3 +1,10 @@
+### Additional Lanterns 1.2.0
+- Added support for the vanilla soul lantern
+- Chains are now in the c:chains tag for compatibility with Connectible Chains
+- Fixed vanilla lanterns turning off when sneaking and right-clicking them with an item
+- Fixed spectators being able to turn off vanilla lanterns
+- Fixed the Italian names of the red lanterns
+
 ### Additional Lanterns 1.1.2
 - Added Russian translations (thanks to Willem07!)
 - Added Japanese translations (thanks to Abbage230!)
