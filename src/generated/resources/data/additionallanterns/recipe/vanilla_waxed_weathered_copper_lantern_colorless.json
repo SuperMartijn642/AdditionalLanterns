@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "#additionallanterns:vanilla_waxed_weathered_copper_lanterns"
+  ],
+  "result": {
+    "id": "minecraft:waxed_weathered_copper_lantern"
+  }
+}
